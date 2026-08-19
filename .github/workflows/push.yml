@@ -1,0 +1,26 @@
+name: 夜班班次每日推送
+
+on:
+  schedule:
+    # GitHub Actions 的 cron 使用 UTC 时间。
+    # 北京时间中午 12:00 = UTC 04:00
+    - cron: "0 4 * * *"
+  workflow_dispatch: {}   # 允许在 GitHub 网页上手动点一下触发（用于测试）
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 计算班次并推送
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python push_shift.py
