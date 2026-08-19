@@ -1,0 +1,12 @@
+# ===== 敏感凭证：切勿提交到仓库 =====
+# PushPlus token（运行时通过 GitHub Secret / 服务器环境变量注入）
+pushplus_token.txt
+
+# SSH 私钥 / 公钥（若放在目录里也不要进仓库）
+*ssh*
+id_*
+*.pem
+*.key
+
+# 系统文件
+.DS_Store

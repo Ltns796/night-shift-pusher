@@ -21,10 +21,10 @@ import urllib.request
 from datetime import date, timedelta
 
 # ===== 规则配置（与网页应用保持一致）=====
-# 锚点：2026年8月，该月1号为「上半夜」(index 0)
+# 锚点：2026年8月，该月1号为「下半夜」(index 1)；故8月11-20为上半夜、21-月末为下半夜
 ANCHOR_YEAR = 2026
 ANCHOR_MONTH = 8
-ANCHOR_SHIFT = 0  # 0 = 上半夜, 1 = 下半夜
+ANCHOR_SHIFT = 1  # 0 = 上半夜, 1 = 下半夜
 
 PUSHPLUS_URL = "https://www.pushplus.plus/send"
 
